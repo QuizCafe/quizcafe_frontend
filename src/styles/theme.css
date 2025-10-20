@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Tailwind v4에서는 여기서 직접 테마 정의 가능 */
+@theme {
+  --font-sans: "Pretendard Variable", sans-serif;
+
+  --color-brand-50: oklch(0.97 0.02 260);
+  --color-brand-100: oklch(0.94 0.03 260);
+  --color-brand-500: oklch(0.72 0.12 260);
+  --color-brand-700: oklch(0.52 0.15 260);
+}
+
+/* 전역 초기화 */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-50);
+}
