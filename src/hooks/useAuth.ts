@@ -33,6 +33,7 @@ export function useGoogleAuth() {
     });
 
     initialized.current = true;
+    window.google.accounts.id.prompt();
     }, [setUser]);
 
     const renderButton = (el: HTMLElement | null) => {

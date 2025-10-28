@@ -2,7 +2,7 @@ import { ENV } from "@/lib/env";
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const resp = await fetch(`${ENV.API_BASE_URL}${path}`, {
-    credentials: "include", // HttpOnly 세션 쿠키 받기
+    credentials: "include",
     headers: { "Content-Type": "application/json", ...(init?.headers || {}) },
     ...init,
   });
