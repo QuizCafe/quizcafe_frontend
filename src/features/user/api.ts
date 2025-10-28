@@ -6,10 +6,10 @@ export type GoogleLoginResp = { user: { id: string; name: string; email: string;
 export type MeResp = { user: { id: string; name: string; email: string; picture?: string } | null };
 
 export function getMe() {
-  return api<MeResp>("/auth/me", { method: "GET" });            // -> { user } | { user:null }
+  return api<MeResp>("/auth/me", { method: "GET" });
 }
 export function postLogout() {
-  return api("/auth/logout", { method: "POST" });       // -> 200 OK
+  return api("/auth/logout", { method: "POST" });
 }
 
 export function postGoogleLogin(body: GoogleLoginReq) {

@@ -13,12 +13,11 @@ export default function App() {
       try {
         const res = await getMe();
         if (res?.user) setUser(res.user);
-      } catch {/* 세션 없음 */}
+      } catch { }
       finally { setBooting(false); }
     })();
   }, [setUser]);
 
-  // 필요하면 로그아웃 핸들러를 props로 내려서 ProtectedShell에서 사용
   const onLogout = async () => {
     try { await postLogout(); } finally {
       clear();
@@ -30,6 +29,5 @@ export default function App() {
     return <div className="grid min-h-screen place-items-center opacity-70">loading…</div>;
   }
 
-  // 헤더/사이드바 없음! 레이아웃은 ProtectedShell이 담당
   return <Outlet context={{ onLogout }} />;
 }

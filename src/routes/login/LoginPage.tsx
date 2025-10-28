@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { useGoogleAuth } from "@/hooks/useAuth";
 import { useAuthStore } from "@/features/user/store";
 import { useNavigate } from "react-router-dom";
-// 로고 파일 위치에 맞게 경로 수정 (예: src/assets/logo.svg or .png)
 import logo from "@/assets/logo.svg";
 
 export default function LoginPage() {
