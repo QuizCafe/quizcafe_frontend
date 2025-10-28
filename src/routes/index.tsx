@@ -4,11 +4,13 @@ import LoginPage from "./login/LoginPage";
 import QuizListPage from "./quizzes/QuizListPage";
 import { useAuthStore } from "@/features/user/store";
 import type { JSX } from "react";
+import ProtectedShell from "@/components/layout/ProtectedShell";
 
 // "/"로 진입했을 때 로그인 상태에 따라 목적지 결정
 function RootRedirect() {
   const user = useAuthStore.getState().user;
-  return <Navigate to={user ? "/quizzes" : "/login"} replace />;
+  // return <Navigate to={user ? "/quizzes" : "/login"} replace />;
+    return <Navigate to={user ? "/quizzes" : "/login"} replace />;
 }
 
 function RequireAuth({ children }: { children: JSX.Element }) {
@@ -26,9 +28,22 @@ export const router = createBrowserRouter([
 
       { path: "login", element: <LoginPage /> },
 
-      { path: "quizzes", element: <RequireAuth><div>퀴즈 리스트</div></RequireAuth> },
-      { path: "rank",    element: <RequireAuth><div>랭크</div></RequireAuth> },
-      { path: "casino",  element: <RequireAuth><div>카지노</div></RequireAuth> },
+      {
+        element: (
+          <RequireAuth>
+            <ProtectedShell />
+          </RequireAuth>
+        ),
+        // element: <ProtectedShell />,
+        children : [
+          { path: "quizzes", element: <QuizListPage /> },
+          
+        ]
+      }
+
+      // { path: "quizzes", element: <RequireAuth><div>퀴즈 리스트</div></RequireAuth> },
+      // { path: "rank",    element: <RequireAuth><div>랭크</div></RequireAuth> },
+      // { path: "casino",  element: <RequireAuth><div>카지노</div></RequireAuth> },
     ],
   },
 ]);

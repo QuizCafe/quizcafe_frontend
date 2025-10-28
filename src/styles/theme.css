@@ -8,6 +8,10 @@
   --color-brand-100: oklch(0.94 0.03 260);
   --color-brand-500: oklch(0.72 0.12 260);
   --color-brand-700: oklch(0.52 0.15 260);
+
+  --color-quiz-purple: #440640;
+  --color-quiz-lilac: #EFE4EF;
+  --color-quiz-lilac-hover: #F5EFF6;
 }
 
 /* 전역 초기화 */
