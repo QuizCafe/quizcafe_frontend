@@ -6,7 +6,7 @@ export default function Sidebar() {
     <aside className="sticky top-16 h-[calc(100dvh-4rem)] w-56 border-r border-gray-200 bg-white">
       <nav className="flex flex-col gap-2 px-4 py-4">
         <NavItem to="/quizzes" icon={<Book className="h-5 w-5" />} label="내 퀴즈북" />
-        <NavItem to="/make" icon={<CirclePlus className="h-5 w-5" />} label="퀴즈북 제작" />
+        <NavItem to="/create_quizbook" icon={<CirclePlus className="h-5 w-5" />} label="퀴즈북 제작" />
       </nav>
     </aside>
   );

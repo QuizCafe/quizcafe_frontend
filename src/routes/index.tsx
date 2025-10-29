@@ -5,6 +5,7 @@ import QuizListPage from "./quizzes/QuizListPage";
 import { useAuthStore } from "@/features/user/store";
 import type { JSX } from "react";
 import ProtectedShell from "@/components/layout/ProtectedShell";
+import QuizCreatePage from "./quizzes/QuizCreatePage";
 
 function RootRedirect() {
   const user = useAuthStore.getState().user;
@@ -26,14 +27,15 @@ export const router = createBrowserRouter([
       { path: "login", element: <LoginPage /> },
 
       {
-        element: (
-          <RequireAuth>
-            <ProtectedShell />
-          </RequireAuth>
-        ),
-        // element: <ProtectedShell />,
+        // element: (
+        //   <RequireAuth>
+        //     <ProtectedShell />
+        //   </RequireAuth>
+        // ),
+        element: <ProtectedShell />,
         children : [
           { path: "quizzes", element: <QuizListPage /> },
+          { path: "create_quizbook", element: <QuizCreatePage/> }
           
         ]
       }
