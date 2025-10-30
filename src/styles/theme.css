@@ -10,6 +10,9 @@
   --color-brand-700: oklch(0.52 0.15 260);
 
   --color-quiz-purple: #440640;
+  --color-quiz-purple-hover: #5A0856;
+  --color-quiz-light-purple: #A942DD;
+  --color-quiz-light-purple-hover: #9A3BC9;
   --color-quiz-lilac: #EFE4EF;
   --color-quiz-lilac-hover: #F5EFF6;
 }

@@ -1,12 +1,177 @@
-import { useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useQuizBookStore } from '@/features/quiz/store.ts'
+import StatsCard from './components/StatsCard'
+import QuizCard from './components/QuizCard'
+import SearchBar from './components/SearchBar'
+import SortDropdown from './components/SortDropdown'
+import { Plus, BookOpen, HelpCircle, Users, Loader2, AlertCircle, BookMarked } from 'lucide-react'
 
 export default function QuizListPage() {
-    return (
-        <div className="min-h-[60vh] grid place-items-center">
-            <div className="space-y-4">
-                <h1 className="text-2xl font-bold text-center">퀴즈 리스트</h1>
-                </div>
+  const navigate = useNavigate()
+  
+  // Store에서 상태와 액션 가져오기
+  const {
+    quizBooks,
+    stats,
+    filter,
+    isLoading,
+    error,
+    loadQuizBooks,
+    loadStats,
+    setSearchQuery,
+    setSort,
+    deleteQuizBook
+  } = useQuizBookStore()
+  
+  // 컴포넌트 마운트 시 데이터 로드
+  useEffect(() => {
+    loadQuizBooks()
+    loadStats()
+  }, [loadQuizBooks, loadStats])
+  
+  // 새 퀴즈북 만들기
+  const handleCreateNew = () => {
+    navigate('/quizzes/create')
+  }
+  
+  // 퀴즈북 삭제
+  const handleDelete = async (id: number) => {
+    if (window.confirm('정말 삭제하시겠습니까?')) {
+      try {
+        await deleteQuizBook(id)
+        // 통계 다시 로드
+        loadStats()
+      } catch (error) {
+        alert('삭제에 실패했습니다.')
+      }
+    }
+  }
+  
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* 헤더 */}
+      <div className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 py-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900 mb-2">내 퀴즈북</h1>
+              <p className="text-gray-600">생성한 퀴즈북을 관리하고 편집하세요</p>
+            </div>
+            <button
+              onClick={handleCreateNew}
+              className="px-6 py-3 bg-quiz-light-purple text-white rounded-lg hover:bg-quiz-light-purple-hover transition-colors flex items-center gap-2"
+            >
+              <Plus size={20} />
+              <span>새 퀴즈북 만들기</span>
+            </button>
+          </div>
         </div>
-    )
+      </div>
+      
+      {/* 메인 콘텐츠 */}
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* 검색 및 필터 */}
+        <div className="mb-6 space-y-4">
+          {/* 검색바와 정렬 드롭다운 */}
+          <div className="flex gap-4">
+            <div className="flex-1">
+              <SearchBar
+                value={filter.searchQuery}
+                onChange={setSearchQuery}
+                placeholder="제목 검색 또는 태그 검색 (쉼표로 구분)..."
+              />
+            </div>
+            <div className="w-48">
+              <SortDropdown
+                selected={filter.sort}
+                onChange={setSort}
+              />
+            </div>
+          </div>
+
+        </div>
+        
+        {/* 통계 카드 */}
+        {stats && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            <StatsCard
+              icon={<BookOpen size={24} />}
+              label="총 퀴즈북"
+              value={stats.totalQuizBooks}
+              color="#8B5CF6"
+            />
+            <StatsCard
+              icon={<HelpCircle size={24} />}
+              label="총 문제 수"
+              value={stats.totalQuestions}
+              color="#3B82F6"
+            />
+            <StatsCard
+              icon={<Users size={24} />}
+              label="총 참여자"
+              value={stats.totalParticipants}
+              color="#10B981"
+            />
+          </div>
+        )}
+        
+        {/* 로딩 상태 */}
+        {isLoading && (
+          <div className="text-center py-12">
+            <Loader2 className="inline-block animate-spin h-12 w-12 text-purple-600" />
+            <p className="mt-4 text-gray-600">퀴즈북을 불러오는 중...</p>
+          </div>
+        )}
+        
+        {/* 에러 상태 */}
+        {error && (
+          <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-center gap-3 text-red-800">
+            <AlertCircle size={20} />
+            <span>{error}</span>
+          </div>
+        )}
+        
+        {/* 퀴즈북 목록 */}
+        {!isLoading && !error && (
+          <>
+            {quizBooks.length === 0 ? (
+              <div className="text-center py-12">
+                <BookMarked className="mx-auto mb-4 text-gray-400" size={64} />
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  {filter.searchQuery || filter.difficulty !== 'all' 
+                    ? '검색 결과가 없습니다' 
+                    : '아직 퀴즈북이 없습니다'}
+                </h3>
+                <p className="text-gray-600 mb-6">
+                  {filter.searchQuery || filter.difficulty !== 'all'
+                    ? '다른 검색어나 필터로 다시 시도해보세요'
+                    : '첫 번째 퀴즈북을 생성해보세요'}
+                </p>
+                {!(filter.searchQuery || filter.difficulty !== 'all') && (
+                  <button
+                    onClick={handleCreateNew}
+                    className="px-6 py-3 bg-quiz-purple text-white rounded-lg hover:bg-purple-700 transition-colors flex items-center gap-2 mx-auto"
+                  >
+                    <Plus size={20} />
+                    <span>새 퀴즈북 만들기</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {quizBooks.map((quizBook) => (
+                  <QuizCard
+                    key={quizBook.id}
+                    quizBook={quizBook}
+                    onDelete={handleDelete}
+                  />
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  )
 }
