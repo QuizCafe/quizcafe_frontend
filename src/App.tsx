@@ -6,7 +6,7 @@ import { getMe, postLogout } from "@/features/user/api";
 import { setOnUnauthorized } from "./lib/api";
 
 export default function App() {
-  const { setUser, clear } = useAuthStore();
+  const { setUser, logout } = useAuthStore();
   const [booting, setBooting] = useState(true);
   const nav = useNavigate();
 
@@ -20,8 +20,8 @@ export default function App() {
     (async () => {
       try {
         const res = await getMe();
-        if (res.success && res.data.user) {
-          setUser(res.data.user);
+        if (res.success && res.data) {
+          setUser(res.data);
         }
       } catch { }
       finally { setBooting(false); }
@@ -30,7 +30,7 @@ export default function App() {
 
   const onLogout = async () => {
     try { await postLogout(); } finally {
-      clear();
+      logout();
       nav("/login", { replace: true });
     }
   };

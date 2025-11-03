@@ -16,6 +16,7 @@ export default function LoginPage() {
   }, [renderButton, promptOneTap]);
 
   useEffect(() => {
+    console.log("User changed:", user)
     if (user) nav("/quizzes");
   }, [user, nav]);
 
