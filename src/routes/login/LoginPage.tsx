@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useGoogleAuth } from "@/hooks/useAuth";
+import { useGoogleAuth } from "@/hooks/user/useAuth";
 import { useAuthStore } from "@/features/user/store";
 import { useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.svg";
