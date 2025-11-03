@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ENV } from "@/lib/env";
-import { postGoogleLogin } from "@/features/user/api";
+import { getMe, postGoogleLogin } from "@/features/user/api";
+import { tokenStorage } from "@/lib/storage";
 import { useAuthStore } from "@/features/user/store";
 
 declare global {
@@ -21,8 +22,22 @@ export function useGoogleAuth() {
         client_id: ENV.GOOGLE_CLIENT_ID,
         callback: async(response: { credential: string}) => {
             try {
-                const { user } = await postGoogleLogin({ idToken: response.credential });
-                setUser(user);
+                console.log("[Google Login] idToken:", response.credential);
+                // 1) 구글 토큰으로 서버 로그인 → 토큰 수령
+                const loginResp = await postGoogleLogin({ idToken: response.credential });
+                if (!loginResp.success) {
+                    throw new Error(`Login failed: ${loginResp.message}`);
+                }
+                tokenStorage.setTokens(
+                    loginResp.data.accessToken,
+                    loginResp.data.refreshToken
+                );
+
+                // 2) 토큰으로 내 정보 조회
+                const meResp = await getMe();
+                if (meResp.success && meResp.data.user) {
+                    setUser(meResp.data.user);
+                }
             } catch (e) {
                 console.error("Login failed:", e);
             }
@@ -30,6 +45,7 @@ export function useGoogleAuth() {
         ux_mode: "popup",
         auto_select: false,
         context: "signin",
+        use_fedcm_for_prompt: false,
     });
 
     initialized.current = true;

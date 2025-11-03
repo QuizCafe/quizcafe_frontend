@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Plus, Image as ImageIcon, Save, Eye, Wand2, HelpCircle, X, Trash2, Image } from "lucide-react";
 
@@ -33,6 +34,7 @@ export default function QuizCreatePage() {
   const [items, setItems] = useState<QuizSavedItem[]>([]);
   const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const nav = useNavigate();
 
   const totalTime = useMemo(() => items.length, [items.length]);
 
@@ -71,6 +73,10 @@ export default function QuizCreatePage() {
     await new Promise((r) => setTimeout(r, 600));
     setSaving(false);
     alert(`${items.length}개의 퀴즈가 저장되었습니다.`);
+  };
+
+    const handlePreviewClick = () => {
+    nav(`/preview`);
   };
 
   return (
@@ -293,7 +299,7 @@ export default function QuizCreatePage() {
               <button
                 disabled={items.length === 0}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#A942DD]/30 bg-[#A942DD]/10 px-4 py-2 text-[#A942DD] hover:bg-[#A942DD]/20 disabled:opacity-60"
-                onClick={() => alert("미리보기 (미구현)")}
+                onClick={handlePreviewClick}
               >
                 <Eye className="h-4 w-4" /> 미리보기
               </button>

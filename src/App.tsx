@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
+import { tokenStorage } from "./lib/storage";
 import { useAuthStore } from "@/features/user/store";
 import { getMe, postLogout } from "@/features/user/api";
+import { setOnUnauthorized } from "./lib/api";
 
 export default function App() {
   const { setUser, clear } = useAuthStore();
@@ -9,10 +11,18 @@ export default function App() {
   const nav = useNavigate();
 
   useEffect(() => {
+    setOnUnauthorized(() => {
+      setUser(null);
+      tokenStorage.clear();
+      nav("/login");
+    });
+    
     (async () => {
       try {
         const res = await getMe();
-        if (res?.user) setUser(res.user);
+        if (res.success && res.data.user) {
+          setUser(res.data.user);
+        }
       } catch { }
       finally { setBooting(false); }
     })();

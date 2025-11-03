@@ -1,20 +1,25 @@
 import { api } from "@/lib/api"
+import type { ApiResponse } from "@/types/api";
 
 export type GoogleLoginReq = { idToken : string };
-export type GoogleLoginResp = { user: { id: string; name: string; email: string; picture?: string;} };
+export type GoogleLoginData = { accessToken: string; refreshToken: string };
 
-export type MeResp = { user: { id: string; name: string; email: string; picture?: string } | null };
+export type MeData = { id: string; name: string; email: string; picture?: string };
 
-export function getMe() {
-  return api<MeResp>("/auth/me", { method: "GET" });
-}
-export function postLogout() {
-  return api("/auth/logout", { method: "POST" });
-}
+export type GoogleLoginResp = ApiResponse<GoogleLoginData>;
+export type MeResp = ApiResponse<{ user: MeData | null }>;
 
 export function postGoogleLogin(body: GoogleLoginReq) {
-    return api<GoogleLoginResp>("/auth/google", {
-        method: "POST",
-        body: JSON.stringify(body),
-    })
+  return api<GoogleLoginResp>("/login/google", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export function getMe() {
+  return api<MeResp>("/me", { method: "GET" });
+}
+
+export function postLogout() {
+  return api<ApiResponse<null>>("/auth/logout", { method: "POST" });
 }
