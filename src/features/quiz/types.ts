@@ -1,3 +1,5 @@
+import type {QuizType} from "@/components/quiz/QuizPreviewCard.tsx";
+
 export type DifficultyLevel = '쉬움' | '보통' | '어려움'
 
 export type SortOption = 
@@ -29,4 +31,18 @@ export interface QuizBookFilter {
   searchQuery: string
   difficulty: 'all' | DifficultyLevel
   sort: SortOption
+}
+
+export  interface Quiz {
+  id: number
+  type: QuizType
+  question: string
+  image?: string | null
+  choices?: string[]
+  correctAnswer?: number | boolean | string
+  explanation?: string
+}
+
+export interface QuizBookDetail extends QuizBook {
+  quizzes: Quiz[]
 }

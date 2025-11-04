@@ -1,4 +1,4 @@
-import type {QuizBook, QuizBookStats, SortOption} from './types'
+import type {QuizBook, QuizBookStats, QuizBookDetail, Quiz, SortOption} from './types'
 
 // import { apiClient } from '../../lib/api'
 
@@ -10,7 +10,7 @@ const MOCK_QUIZ_BOOKS: QuizBook[] = [
     description: '조선시대부터 현대까지의 주요 역사적 사건들을 다루는 퀴즈입니다.',
     tags: ['역사', '한국사', '기초'],
     difficulty: '쉬움',
-    questionCount: 25,
+    questionCount: 5,
     participantCount: 142,
     createdAt: '2024-01-15',
     updatedAt: '2024-01-15'
@@ -60,6 +60,49 @@ const MOCK_QUIZ_BOOKS: QuizBook[] = [
     updatedAt: '2024-01-03'
   }
 ]
+
+// Mock 퀴즈 데이터
+const MOCK_QUIZZES: Record<number, Quiz[]> = {
+  1: [
+    {
+      id: 1,
+      type: 'MCQ',
+      question: '조선을 건국한 인물은 누구인가요?',
+      choices: ['이성계', '정도전', '이방원', '세종대왕'],
+      correctAnswer: 0,
+      explanation: '이성계(태조)가 1392년에 조선을 건국했습니다.'
+    },
+    {
+      id: 2,
+      type: 'OX',
+      question: '한글은 세종대왕이 만들었다.',
+      correctAnswer: true,
+      explanation: '세종대왕이 1443년에 훈민정음(한글)을 창제했습니다.'
+    },
+    {
+      id: 3,
+      type: 'SA',
+      question: '임진왜란이 일어난 연도는?',
+      correctAnswer: '1592',
+      explanation: '임진왜란은 1592년에 발생했습니다.'
+    },
+    {
+      id: 4,
+      type: 'MCQ',
+      question: '대한민국 임시정부가 설립된 도시는 어디인가요?',
+      choices: ['이성계', '정도전', '이방원', '세종대왕'],
+      correctAnswer: 0,
+      explanation: '이성계(태조)가 1392년에 조선을 건국했습니다.'
+    },
+    {
+      id: 5,
+      type: 'OX',
+      question: '한글은 세종대왕이 만들었다.',
+      correctAnswer: true,
+      explanation: '세종대왕이 1443년에 훈민정음(한글)을 창제했습니다.'
+    }
+  ]
+}
 
 const MOCK_STATS: QuizBookStats = {
   totalQuizBooks: 5,
@@ -134,7 +177,7 @@ export async function getQuizBooks(
           case 'oldest':
             // 오래된순
             filtered.sort((a, b) =>
-            new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+              new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
             )
             break
           case 'participants':
@@ -143,14 +186,14 @@ export async function getQuizBooks(
             break
           case 'difficulty_asc':
             // 난이도 낮은 순 (쉬움 → 보통 → 어려움)
-            { const difficultyOrder = {'쉬움': 1, '보통': 2, '어려움': 3}
+          { const difficultyOrder = {'쉬움': 1, '보통': 2, '어려움': 3}
             filtered.sort((a, b) =>
               difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty]
             )
             break }
           case 'difficulty_desc':
             // 난이도 높은 순 (어려움 → 보통 → 쉬움)
-            { const difficultyOrderDesc = {'쉬움': 3, '보통': 2, '어려움': 1}
+          { const difficultyOrderDesc = {'쉬움': 3, '보통': 2, '어려움': 1}
             filtered.sort((a, b) =>
               difficultyOrderDesc[a.difficulty] - difficultyOrderDesc[b.difficulty]
             )
@@ -159,6 +202,33 @@ export async function getQuizBooks(
       }
 
       resolve(filtered)
+    }, 500)
+  })
+}
+
+/**
+ * 퀴즈북 상세 조회 (문제 포함)
+ * @param id 퀴즈북 ID
+ */
+export async function getQuizBookById(id: number): Promise<QuizBookDetail> {
+  // 실제 API 호출 시:
+  // const response = await apiClient.get(`/quiz-books/${id}`)
+  // return response.data
+
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const book = MOCK_QUIZ_BOOKS.find(b => b.id === id)
+      if (!book) {
+        reject(new Error('퀴즈북을 찾을 수 없습니다.'))
+        return
+      }
+
+      const quizzes = MOCK_QUIZZES[id] || []
+
+      resolve({
+        ...book,
+        quizzes
+      })
     }, 500)
   })
 }
