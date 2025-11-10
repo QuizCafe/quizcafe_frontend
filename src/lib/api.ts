@@ -56,21 +56,27 @@ async function reissueAccessToken(): Promise<boolean> {
   }
 }
 
-
 export async function api<T = any>(path: string, options: RequestInit = {}): Promise<T> {
   const doFetch = async () => {
     const access = tokenStorage.getAccessToken();
-    const res =  fetch(`${BASE_URL}${path}`, {
+    const isFormData = options.body instanceof FormData;
+
+    // 기존 헤더 복원 + 필요한 헤더만 추가
+    const headers = new Headers(options.headers || {});
+    // FormData가 아니면 JSON 기본 헤더를 추가
+    if (!isFormData && !headers.has("Content-Type")) {
+      headers.set("Content-Type", "application/json");
+    }
+    if (access && !headers.has("Authorization")) {
+      headers.set("Authorization", `Bearer ${access}`);
+    }
+
+    return fetch(`${BASE_URL}${path}`, {
       ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...(options.headers || {}),
-        ...(access ? { Authorization: `Bearer ${access}` } : {}),
-      },
-      // 쿠키 세션을 병행하지 않으면 제거 가능
+      headers,
+      // 쿠키 세션에 의존한다면 주석 해제
       // credentials: options.credentials ?? "include",
     });
-    return res;
   };
 
   // 1차 요청

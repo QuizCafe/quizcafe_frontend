@@ -5,13 +5,14 @@ import QuizListPage from "./quizzes/QuizListPage";
 import { useAuthStore } from "@/features/user/store";
 import type { JSX } from "react";
 import ProtectedShell from "@/components/layout/ProtectedShell";
-import QuizCreatePage from "./quizzes/QuizCreatePage";
 import QuizPreviewPage from "./quizzes/QuizPreviewPage";
 import QuizViewPage from "./quizzes/QuizViewPage";
+import CreateQuizbookPage from "./quizbooks/CreateQuizbookPage";
+import QuizEditPage from "./quizbooks/QuizEditPage";
 
 function RootRedirect() {
   const user = useAuthStore.getState().user;
-    return <Navigate to={user ? "/quizzes" : "/login"} replace />;
+  return <Navigate to={user ? "/quizzes" : "/login"} replace />;
 }
 
 function RequireAuth({ children }: { children: JSX.Element }) {
@@ -29,18 +30,19 @@ export const router = createBrowserRouter([
       { path: "login", element: <LoginPage /> },
 
       {
-        // element: (
-        //   <RequireAuth>
-        //     <ProtectedShell />
-        //   </RequireAuth>
-        // ),
-        element: <ProtectedShell />,
-        children : [
+        element: (
+          <RequireAuth>
+            <ProtectedShell />
+          </RequireAuth>
+        ),
+        // element: <ProtectedShell />,
+        children: [
           { path: "quizzes", element: <QuizListPage /> },
           { path: "quizzes/:id/view", element: <QuizViewPage /> },
-          { path: "create_quizbook", element: <QuizCreatePage/> },
+          { path: "create_quizbook", element: <CreateQuizbookPage /> },
+          { path: "/quizzes/:id/edit", element: <QuizEditPage /> },
           { path: "preview", element: <QuizPreviewPage /> }
-          
+
         ]
       }
 
