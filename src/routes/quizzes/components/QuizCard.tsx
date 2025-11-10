@@ -66,7 +66,7 @@ export default function QuizCard({ quizBook, onDelete }: QuizCardProps) {
       <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
         <div className="flex items-center gap-1">
           <HelpCircle size={16} />
-          <span>{quizBook.questionCount}문제</span>
+          <span>{quizBook.quizCount}문제</span>
         </div>
         <div className="flex items-center gap-1">
           <Users size={16} />

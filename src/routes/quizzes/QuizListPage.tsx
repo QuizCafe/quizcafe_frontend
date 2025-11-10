@@ -18,17 +18,16 @@ export default function QuizListPage() {
     isLoading,
     error,
     loadQuizBooks,
-    loadStats,
+    setSearchType,
     setSearchQuery,
     setSort,
     deleteQuizBook
   } = useQuizBookStore()
-  
+
   // 컴포넌트 마운트 시 데이터 로드
   useEffect(() => {
     loadQuizBooks()
-    loadStats()
-  }, [loadQuizBooks, loadStats])
+  }, [loadQuizBooks])
   
   // 새 퀴즈북 만들기
   const handleCreateNew = () => {
@@ -40,8 +39,8 @@ export default function QuizListPage() {
     if (window.confirm('정말 삭제하시겠습니까?')) {
       try {
         await deleteQuizBook(id)
-        // 통계 다시 로드
-        loadStats()
+        // deleteQuizBook 액션 내부에서 loadQuizBooks()를 호출하므로
+        // summary도 자동으로 업데이트됨
       } catch (error) {
         alert('삭제에 실패했습니다.')
       }
@@ -77,9 +76,11 @@ export default function QuizListPage() {
           <div className="flex gap-4">
             <div className="flex-1">
               <SearchBar
+                searchType={filter.searchType}
                 value={filter.searchQuery}
+                onSearchTypeChange={setSearchType}
                 onChange={setSearchQuery}
-                placeholder="제목 검색 또는 태그 검색 (쉼표로 구분)..."
+                onSearch={loadQuizBooks}
               />
             </div>
             <div className="w-48">
@@ -98,19 +99,19 @@ export default function QuizListPage() {
             <StatsCard
               icon={<BookOpen size={24} />}
               label="총 퀴즈북"
-              value={stats.totalQuizBooks}
+              value={stats.totalQuizBookCount}
               color="#8B5CF6"
             />
             <StatsCard
               icon={<HelpCircle size={24} />}
               label="총 문제 수"
-              value={stats.totalQuestions}
+              value={stats.totalQuizCount}
               color="#3B82F6"
             />
             <StatsCard
               icon={<Users size={24} />}
               label="총 참여자"
-              value={stats.totalParticipants}
+              value={stats.totalParticipantCount}
               color="#10B981"
             />
           </div>

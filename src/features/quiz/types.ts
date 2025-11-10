@@ -2,32 +2,34 @@ import type {QuizType} from "@/components/quiz/QuizPreviewCard.tsx";
 
 export type DifficultyLevel = '쉬움' | '보통' | '어려움'
 
-export type SortOption = 
+export type SortOption =
   | 'latest'           // 최신순 (기본)
   | 'oldest'           // 오래된순
   | 'participants'     // 참여자 많은 순
   | 'difficulty_asc'   // 난이도 낮은 순
   | 'difficulty_desc'  // 난이도 높은 순
 
+export type SearchType = 'title' | 'tag'
+
 export interface QuizBook {
   id: number
   title: string
-  description: string
   tags: string[]
   difficulty: DifficultyLevel
-  questionCount: number
-  participantCount: number
+  coverImageUrl: string
   createdAt: string
-  updatedAt: string
+  quizCount: number
+  participantCount: number
 }
 
-export interface QuizBookStats {
-  totalQuizBooks: number
-  totalQuestions: number
-  totalParticipants: number
+export interface Summary {
+  totalQuizBookCount: number
+  totalQuizCount: number
+  totalParticipantCount: number
 }
 
 export interface QuizBookFilter {
+  searchType: SearchType
   searchQuery: string
   difficulty: 'all' | DifficultyLevel
   sort: SortOption

@@ -1,21 +1,69 @@
 import { create } from 'zustand'
-import type { QuizBook, QuizBookStats, QuizBookFilter, DifficultyLevel, SortOption } from './types'
-import { getQuizBooks, getQuizBookStats, deleteQuizBook } from './api'
+import type { QuizBook, Summary, QuizBookFilter, DifficultyLevel, SortOption, SearchType } from './types'
+import { getQuizBooks, deleteQuizBook } from './api'
 
 interface QuizBookState {
   // State
   quizBooks: QuizBook[]
-  stats: QuizBookStats | null
+  stats: Summary | null
   filter: QuizBookFilter
   isLoading: boolean
   error: string | null
-  
+
   // Actions
   loadQuizBooks: () => Promise<void>
-  loadStats: () => Promise<void>
+  setSearchType: (type: SearchType) => void
   setSearchQuery: (query: string) => void
   setSort: (sort: SortOption) => void
   deleteQuizBook: (id: number) => Promise<void>
+}
+
+// 프론트엔드 정렬 함수
+function sortQuizBooks(quizBooks: QuizBook[], sortOption: SortOption): QuizBook[] {
+  const sorted = [...quizBooks]
+
+  switch (sortOption) {
+    case 'latest':
+      // 최신순 (createdAt 기준 내림차순)
+      return sorted.sort((a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      )
+
+    case 'oldest':
+      // 오래된순 (createdAt 기준 오름차순)
+      return sorted.sort((a, b) =>
+        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      )
+
+    case 'participants':
+      // 참여자 많은 순
+      return sorted.sort((a, b) => b.participantCount - a.participantCount)
+
+    case 'difficulty_asc':
+      // 난이도 낮은 순 (쉬움 → 보통 → 어려움)
+      { const difficultyOrderAsc: Record<DifficultyLevel, number> = {
+        '쉬움': 1,
+        '보통': 2,
+        '어려움': 3
+      }
+      return sorted.sort((a, b) =>
+        difficultyOrderAsc[a.difficulty] - difficultyOrderAsc[b.difficulty]
+      ) }
+
+    case 'difficulty_desc':
+      // 난이도 높은 순 (어려움 → 보통 → 쉬움)
+      { const difficultyOrderDesc: Record<DifficultyLevel, number> = {
+        '쉬움': 3,
+        '보통': 2,
+        '어려움': 1
+      }
+      return sorted.sort((a, b) =>
+        difficultyOrderDesc[a.difficulty] - difficultyOrderDesc[b.difficulty]
+      ) }
+
+    default:
+      return sorted
+  }
 }
 
 export const useQuizBookStore = create<QuizBookState>((set, get) => ({
@@ -23,49 +71,47 @@ export const useQuizBookStore = create<QuizBookState>((set, get) => ({
   quizBooks: [],
   stats: null,
   filter: {
+    searchType: 'title',
     searchQuery: '',
     difficulty: 'all',
     sort: 'latest'
   },
   isLoading: false,
   error: null,
-  
-  // 퀴즈북 목록 로드 (백엔드에서 필터링된 결과 받기)
+
+  // 퀴즈북 목록 로드 (summary도 함께 로드)
   loadQuizBooks: async () => {
     set({ isLoading: true, error: null })
     try {
       const { filter } = get()
-      const quizBooks = await getQuizBooks(
+      const { quizBooks, summary } = await getQuizBooks(
+        filter.searchType,
         filter.searchQuery || undefined,
-        filter.difficulty !== 'all' ? filter.difficulty : undefined,
-        filter.sort
+        filter.difficulty !== 'all' ? filter.difficulty : undefined
       )
-      set({ quizBooks, isLoading: false })
+      // 프론트엔드에서 정렬 적용
+      const sortedQuizBooks = sortQuizBooks(quizBooks, filter.sort)
+      set({ quizBooks: sortedQuizBooks, stats: summary, isLoading: false })
     } catch (error) {
-      set({ 
+      set({
         error: error instanceof Error ? error.message : '퀴즈북을 불러오는데 실패했습니다',
-        isLoading: false 
+        isLoading: false
       })
     }
   },
-  
-  // 통계 로드
-  loadStats: async () => {
-    try {
-      const stats = await getQuizBookStats()
-      set({ stats })
-    } catch (error) {
-      console.error('통계 로드 실패:', error)
-    }
+
+  // 검색 타입 설정 (상태만 업데이트)
+  setSearchType: (searchType: SearchType) => {
+    set((state) => ({
+      filter: { ...state.filter, searchType }
+    }))
   },
-  
-  // 검색어 설정 + 자동으로 퀴즈북 다시 로드
+
+  // 검색어 설정 (상태만 업데이트)
   setSearchQuery: (query: string) => {
     set((state) => ({
       filter: { ...state.filter, searchQuery: query }
     }))
-    // 검색어 변경 시 자동으로 API 호출
-    get().loadQuizBooks()
   },
   
   // 난이도 필터 설정 + 자동으로 퀴즈북 다시 로드
@@ -77,13 +123,14 @@ export const useQuizBookStore = create<QuizBookState>((set, get) => ({
     get().loadQuizBooks()
   },
   
-  // 정렬 설정 + 자동으로 퀴즈북 다시 로드
+  // 정렬 설정 (프론트엔드에서 정렬만 수행, API 호출 없음)
   setSort: (sort: SortOption) => {
+    const { quizBooks } = get()
+    const sortedQuizBooks = sortQuizBooks(quizBooks, sort)
     set((state) => ({
-      filter: { ...state.filter, sort }
+      filter: { ...state.filter, sort },
+      quizBooks: sortedQuizBooks
     }))
-    // 정렬 변경 시 자동으로 API 호출
-    get().loadQuizBooks()
   },
   
   // 퀴즈북 삭제
