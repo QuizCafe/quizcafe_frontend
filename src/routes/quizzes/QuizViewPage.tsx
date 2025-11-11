@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Pencil } from 'lucide-react'
 import { getQuizBookById, getQuizBookDetail } from '@/features/quiz/api'
 import type { QuizBookQuizzes, QuizBookDetail } from '@/features/quiz/types'
-import { FcIdea  } from "react-icons/fc";
+import { FcIdea } from "react-icons/fc";
 
 export default function QuizViewPage() {
   const { id } = useParams<{ id: string }>()
@@ -115,7 +115,7 @@ export default function QuizViewPage() {
               onClick={handleEdit}
               className="flex items-center gap-2 px-4 py-2 bg-quiz-light-purple text-white rounded-lg hover:bg-quiz-light-purple-hover transition-colors"
             >
-              <Pencil className="w-5 h-5"/>
+              <Pencil className="w-5 h-5" />
               <span>편집하기</span>
             </button>
           </div>
@@ -127,13 +127,12 @@ export default function QuizViewPage() {
                 {quizBookInfo?.title || '퀴즈북'}
               </h1>
               {quizBookInfo?.difficulty && (
-                <span className={`px-3 py-1 text-sm font-medium rounded-full ${
-                  quizBookInfo.difficulty === '쉬움'
+                <span className={`px-3 py-1 text-sm font-medium rounded-full ${quizBookInfo.difficulty === '쉬움'
                     ? 'bg-green-100 text-green-800'
                     : quizBookInfo.difficulty === '보통'
-                    ? 'bg-yellow-100 text-yellow-800'
-                    : 'bg-red-100 text-red-800'
-                }`}>
+                      ? 'bg-yellow-100 text-yellow-800'
+                      : 'bg-red-100 text-red-800'
+                  }`}>
                   {quizBookInfo.difficulty}
                 </span>
               )}
@@ -200,11 +199,10 @@ export default function QuizViewPage() {
                   return (
                     <div
                       key={index}
-                      className={`px-4 py-3 rounded-lg border-2 transition-all ${
-                        isCorrect
+                      className={`px-4 py-3 rounded-lg border-2 transition-all ${isCorrect
                           ? 'border-green-500 bg-green-50'
                           : 'border-gray-300 bg-white'
-                      }`}
+                        }`}
                     >
                       <span className={`font-medium ${isCorrect ? 'text-green-700' : 'text-gray-700'}`}>
                         {index + 1}. {choice}
@@ -230,11 +228,10 @@ export default function QuizViewPage() {
                   return (
                     <div
                       key={option.label}
-                      className={`flex-1 max-w-xs px-8 py-12 rounded-lg border-2 transition-all ${
-                        isCorrect
+                      className={`flex-1 max-w-xs px-8 py-12 rounded-lg border-2 transition-all ${isCorrect
                           ? 'border-green-500 bg-green-50'
                           : 'border-gray-300 bg-white'
-                      }`}
+                        }`}
                     >
                       <div className="flex flex-col items-center gap-4">
                         <span className={`text-5xl font-bold ${isCorrect ? 'text-green-700' : 'text-gray-400'}`}>
@@ -311,11 +308,10 @@ export default function QuizViewPage() {
                 <button
                   key={index}
                   onClick={() => handleQuizNumberClick(index)}
-                  className={`w-10 h-10 rounded-full border-2 text-sm font-semibold transition-all ${
-                    index === currentIndex
+                  className={`w-10 h-10 rounded-full border-2 text-sm font-semibold transition-all ${index === currentIndex
                       ? 'border-quiz-light-purple bg-quiz-light-purple text-white'
                       : 'border-gray-300 bg-white text-gray-600 hover:border-quiz-light-purple/50 hover:bg-quiz-light-purple/5 active:bg-quiz-light-purple/10'
-                  }`}
+                    }`}
                 >
                   {index + 1}
                 </button>

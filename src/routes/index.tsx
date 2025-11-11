@@ -41,7 +41,7 @@ export const router = createBrowserRouter([
           { path: "quizzes/:id/view", element: <QuizViewPage /> },
           { path: "create_quizbook", element: <CreateQuizbookPage /> },
           { path: "/quizzes/:id/edit", element: <QuizEditPage /> },
-          { path: "preview", element: <QuizPreviewPage /> }
+          { path: "quizzes/:id/preview", element: <QuizPreviewPage /> }
 
         ]
       }

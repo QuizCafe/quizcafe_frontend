@@ -1,11 +1,11 @@
 import React from "react";
 import { Check, Lightbulb } from "lucide-react";
 
-export type QuizType = "MCQ" | "OX" | "SA";
+export type QuizType = "MULTIPLE_CHOICE" | "OX" | "SHORT_ANSWER";
 
 export interface ChoiceItem {
-    id: string;
-    text: string;
+  id: string;
+  text: string;
 }
 
 export interface QuizFormData {
@@ -20,20 +20,20 @@ export interface QuizFormData {
 }
 
 export default function QuizPreviewCard({
-    quiz,
-    questionNumber,
+  quiz,
+  questionNumber,
 }: {
-    quiz: QuizFormData;
-    questionNumber: number;
+  quiz: QuizFormData;
+  questionNumber: number;
 }) {
-      return (
+  return (
     <div className="rounded-2xl border border-[#A942DD]/30 bg-white/70 p-5 shadow-sm">
       {/* 문제 타입 칩 + 번호 */}
       <div className="mb-4 flex items-center justify-between">
         <span className="inline-flex items-center rounded-lg bg-[#A942DD]/10 px-2.5 py-1 text-xs font-semibold text-[#A942DD]">
-          {quiz.type === "MCQ" && "객관식"}
+          {quiz.type === "MULTIPLE_CHOICE" && "객관식"}
           {quiz.type === "OX" && "OX"}
-          {quiz.type === "SA" && "주관식"}
+          {quiz.type === "SHORT_ANSWER" && "주관식"}
         </span>
 
         <span className="text-xs text-gray-500">{questionNumber}번</span>
@@ -42,12 +42,10 @@ export default function QuizPreviewCard({
       {/* 문제 본문 */}
       <div className="mb-4 space-y-4">
         <div className="text-[15px] font-semibold text-gray-800">
-          다음 중 진짜는?
-          {/* 실제로는 {quiz.question} */}
+          {quiz.question}
         </div>
 
-        {/* 문제 이미지 */}
-        {quiz.image ? (
+        {quiz.image && (
           <div className="overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
             <img
               src={quiz.image}
@@ -55,17 +53,12 @@ export default function QuizPreviewCard({
               className="max-h-64 w-full object-contain"
             />
           </div>
-        ) : (
-          <div className="h-48 w-full overflow-hidden rounded-lg border border-gray-200 bg-gradient-to-b from-[#D9F2EC] via-white via-40% to-[#FFF9D1]">
-            {/* 그냥 가짜 프리뷰용 배경 그라데이션. 필요 없으면 지워도 됨 */}
-            <div className="h-full w-full bg-[repeating-linear-gradient(to_bottom,#D9F2EC_0px,#D9F2EC_70px,#ffffff_70px,#ffffff_140px,#E5D4F9_140px,#E5D4F9_190px,#FFF9D1_190px,#FFF9D1_240px)]" />
-          </div>
         )}
       </div>
 
       {/* 보기 영역 */}
       <div className="space-y-2">
-        {quiz.type === "MCQ" && (
+        {quiz.type === "MULTIPLE_CHOICE" && (
           <>
             {quiz.choices.map((choice, idx) => {
               const isCorrect = quiz.correctIndex === idx;
@@ -125,7 +118,7 @@ export default function QuizPreviewCard({
           </>
         )}
 
-        {quiz.type === "SA" && (
+        {quiz.type === "SHORT_ANSWER" && (
           <div className="rounded-md border border-green-400 bg-green-50 px-3 py-2 text-sm text-green-700">
             <div className="font-medium">정답</div>
             <div className="mt-1">{quiz.shortAnswer || "정답 예시"}</div>

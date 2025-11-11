@@ -119,7 +119,7 @@ export default function CreateQuizbookPage() {
     };
 
     return (
-        <div className="mx-auto max-w-[1152px] px-6 py-8">
+        <div className="mx-auto max-w-[1152px] p-2">
             <h1 className="text-2xl font-bold mb-2">새 퀴즈북 만들기</h1>
             <p className="text-sm text-gray-500 mb-6">퀴즈북의 기본 정보를 입력해주세요</p>
 
