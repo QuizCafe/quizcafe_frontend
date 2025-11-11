@@ -16,8 +16,7 @@ export default function SearchBar({
   value,
   onSearchTypeChange,
   onChange,
-  onSearch,
-  placeholder = '퀴즈북 검색...'
+  onSearch
 }: SearchBarProps) {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {

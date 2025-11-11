@@ -25,7 +25,7 @@ export default function QuizCard({ quizBook, onDelete }: QuizCardProps) {
   }
 
   const handleView = () => {
-    // 퀴즈 풀이 페이지로 이동
+    // 퀴즈 상세 보기 페이지로 이동
     navigate(`/quizzes/${quizBook.id}/view`)
   }
 

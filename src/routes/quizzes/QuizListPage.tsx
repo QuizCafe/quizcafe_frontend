@@ -31,7 +31,7 @@ export default function QuizListPage() {
   
   // 새 퀴즈북 만들기
   const handleCreateNew = () => {
-    navigate('/quizzes/create')
+    navigate('/create_quizbook')
   }
   
   // 퀴즈북 삭제

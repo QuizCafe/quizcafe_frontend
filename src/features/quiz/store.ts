@@ -114,15 +114,6 @@ export const useQuizBookStore = create<QuizBookState>((set, get) => ({
     }))
   },
   
-  // 난이도 필터 설정 + 자동으로 퀴즈북 다시 로드
-  setDifficulty: (difficulty: 'all' | DifficultyLevel) => {
-    set((state) => ({
-      filter: { ...state.filter, difficulty }
-    }))
-    // 난이도 변경 시 자동으로 API 호출
-    get().loadQuizBooks()
-  },
-  
   // 정렬 설정 (프론트엔드에서 정렬만 수행, API 호출 없음)
   setSort: (sort: SortOption) => {
     const { quizBooks } = get()
@@ -138,7 +129,7 @@ export const useQuizBookStore = create<QuizBookState>((set, get) => ({
     try {
       await deleteQuizBook(id)
       // 삭제 후 목록 다시 로드
-      get().loadQuizBooks()
+      await get().loadQuizBooks()
     } catch (error) {
       console.error('퀴즈북 삭제 실패:', error)
       throw error

@@ -1,4 +1,4 @@
-import type {QuizBook, Summary, QuizBookDetail, SearchType} from './types'
+import type {QuizBook, Summary, QuizBookQuizzes, QuizBookDetail, SearchType} from './types'
 import { api } from '@/lib/api.ts'
 
 interface QuizBooksResponse {
@@ -37,11 +37,20 @@ export async function getQuizBooks(
 }
 
 /**
+ * 퀴즈북 기본 정보 조회
+ * @param id 퀴즈북 ID
+ */
+export async function getQuizBookDetail(id: number): Promise<QuizBookDetail> {
+  const response = await api<{ success: boolean; message: string; data: QuizBookDetail }>(`/web/quiz-books/${id}`)
+  return response.data
+}
+
+/**
  * 퀴즈북 상세 조회 (문제 포함)
  * @param id 퀴즈북 ID
  */
-export async function getQuizBookById(id: number): Promise<QuizBookDetail> {
-  const response = await api<{ success: boolean; message: string; data: QuizBookDetail }>(`/web/quiz-books/${id}`)
+export async function getQuizBookById(id: number): Promise<QuizBookQuizzes> {
+  const response = await api<{ success: boolean; message: string; data: QuizBookQuizzes }>(`/web/quiz-books/${id}/quizzes`)
   return response.data
 }
 

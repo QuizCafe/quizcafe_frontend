@@ -1,9 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import React, { useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Plus, Image as ImageIcon, Save, Eye, Wand2, HelpCircle, X, Trash2, Image, Star, TagIcon } from "lucide-react";
-import type { QuizbookDetail } from "@/features/quizbook/types";
-import { getQuizbook } from "@/features/quizbook/api";
+import { Plus, Image as ImageIcon, Save, Eye, Wand2, HelpCircle, X, Trash2, Image } from "lucide-react";
 
 type QuizType = "MCQ" | "OX" | "SA";
 interface ChoiceItem { id: string; text: string; }
@@ -31,29 +29,11 @@ const initialForm: NewQuizForm = {
   shortAnswer: "",
 };
 
-const DIFF_LABEL: Record<QuizbookDetail["difficulty"], string> = {
-  EASY: "쉬움",
-  MEDIUM: "보통",
-  HARD: "어려움",
-}
-
-const diffClassMap: Record<string, string> = {
-  쉬움: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  보통: "bg-amber-50 text-amber-700 ring-amber-200",
-  어려움: "bg-rose-50 text-rose-700 ring-rose-200",
-};
-
-
-export default function QuizEditPage() {
+export default function QuizCreatePage() {
   const [form, setForm] = useState<NewQuizForm>(initialForm);
   const [items, setItems] = useState<QuizSavedItem[]>([]);
-  const [book, setBook] = useState<QuizbookDetail | null>(null);
-  const [loadingBook, setLoadingBook] = useState(false);
   const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
-
-  const { id } = useParams<{ id: string }>();
-  const bookId = Number(id)
   const nav = useNavigate();
 
   const totalTime = useMemo(() => items.length, [items.length]);
@@ -95,58 +75,16 @@ export default function QuizEditPage() {
     alert(`${items.length}개의 퀴즈가 저장되었습니다.`);
   };
 
-  const handlePreviewClick = () => {
+    const handlePreviewClick = () => {
     nav(`/preview`);
   };
-
-  useEffect(() => {
-    if (!id) return;
-    (async () => {
-      setLoadingBook(true);
-      try {
-        const res = await getQuizbook(bookId);
-        if (!res.success || !res.data) throw new Error(res.message || "퀴즈북 정보를 가져오지 못했습니다.");
-        setBook(res.data);
-      } catch (e) {
-        console.error(e);
-        alert("퀴즈북 정보를 가져오지 못했습니다.");
-      } finally {
-        setLoadingBook(false);
-      }
-    })();
-  }, [bookId])
 
   return (
     <div className="mx-auto max-w-[1200px] p-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold break-words">
-            {loadingBook ? "불러오는 중..." : (book?.title ?? "-")}
-          </h1>
-
-          <p className="mt-1 text-sm text-gray-500 break-words">
-            {book?.description || ""}
-          </p>
-
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            {book && (
-              <span
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs ring-1 ring-inset ${diffClassMap[book.difficulty] || ""}`}
-              >
-                <Star className="h-3.5 w-3.5" />
-                {book.difficulty}
-              </span>
-            )}
-            {book?.tags?.map((t) => (
-              <span
-                key={t}
-                className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-1 text-xs text-gray-700"
-              >
-                <TagIcon className="h-3.5 w-3.5" />
-                #{t}
-              </span>
-            ))}
-          </div>
+          <h1 className="text-2xl font-bold">퀴즈북 제작</h1>
+          <p className="mt-1 text-sm text-gray-500">새로운 퀴즈북을 만들어보세요</p>
         </div>
         <button
           onClick={() => alert("AI로 퀴즈를 생성합니다 (미구현)")}
@@ -252,18 +190,20 @@ export default function QuizEditPage() {
                 <button
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, correctBool: true }))}
-                  className={`rounded-lg px-4 py-2 ${form.correctBool ? "bg-green-500 text-white" : "bg-white text-gray-700 border border-gray-200"
-                    }`}
+                  className={`rounded-lg px-4 py-2 ${
+                    form.correctBool ? "bg-green-500 text-white" : "bg-white text-gray-700 border border-gray-200"
+                  }`}
                 >
                   O
                 </button>
                 <button
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, correctBool: false }))}
-                  className={`rounded-lg px-4 py-2 ${form.correctBool === false
-                    ? "bg-red-700 text-white"
-                    : "bg-white text-gray-700 border border-gray-200"
-                    }`}
+                  className={`rounded-lg px-4 py-2 ${
+                    form.correctBool === false
+                      ? "bg-red-700 text-white"
+                      : "bg-white text-gray-700 border border-gray-200"
+                  }`}
                 >
                   X
                 </button>
@@ -311,7 +251,7 @@ export default function QuizEditPage() {
             {items.length === 0 ? (
               <div className="mt-6 grid place-items-center rounded-xl border border-dashed border-gray-200 p-6 text-center">
                 <HelpCircle className="h-8 w-8 text-gray-400" />
-                <p className="mt-2 text-sm text-gray-500">아직 퀴즈가 없습니다.<br />첫 번째 퀴즈를 추가해보세요!</p>
+                <p className="mt-2 text-sm text-gray-500">아직 퀴즈가 없습니다.<br/>첫 번째 퀴즈를 추가해보세요!</p>
               </div>
             ) : (
               <ul className="mt-4 space-y-3">
@@ -378,13 +318,14 @@ export default function QuizEditPage() {
   );
 }
 
-function TypeChip({ active, onClick, children, full }: { active?: boolean; onClick?: () => void; children: React.ReactNode; full?: boolean }) {
+function TypeChip({ active, onClick, children }: { active?: boolean; onClick?: () => void; children: React.ReactNode; full?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-xl px-5 py-2 text-sm font-medium transition w-full ${active ? "bg-[#A942DD] text-white shadow" : "bg-white text-gray-700 ring-1 ring-inset ring-gray-200 hover:bg-gray-50"
-        }`}
+      className={`rounded-xl px-5 py-2 text-sm font-medium transition w-full ${
+        active ? "bg-[#A942DD] text-white shadow" : "bg-white text-gray-700 ring-1 ring-inset ring-gray-200 hover:bg-gray-50"
+      }`}
     >
       {children}
     </button>

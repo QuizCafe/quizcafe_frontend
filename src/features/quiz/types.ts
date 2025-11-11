@@ -1,5 +1,3 @@
-import type {QuizType} from "@/components/quiz/QuizPreviewCard.tsx";
-
 export type DifficultyLevel = '쉬움' | '보통' | '어려움'
 
 export type SortOption =
@@ -35,16 +33,54 @@ export interface QuizBookFilter {
   sort: SortOption
 }
 
-export  interface Quiz {
-  id: number
-  type: QuizType
+// 퀴즈 타입
+export type QuizType = 'OX' | 'MULTIPLE_CHOICE' | 'SHORT_ANSWER'
+
+// 타입별 퀴즈 본문 구조
+export type OXQuizBody = {
+  type: 'OX'
   question: string
-  image?: string | null
-  choices?: string[]
-  correctAnswer?: number | boolean | string
-  explanation?: string
+  answer: boolean
 }
 
-export interface QuizBookDetail extends QuizBook {
+export type MultipleChoiceQuizBody = {
+  type: 'MULTIPLE_CHOICE'
+  question: string
+  choices: string[]
+  answerIndex: number
+}
+
+export type ShortAnswerQuizBody = {
+  type: 'SHORT_ANSWER'
+  question: string
+  answer: string
+}
+
+export type QuizBody = OXQuizBody | MultipleChoiceQuizBody | ShortAnswerQuizBody
+
+export interface Quiz {
+  id: number
+  type: QuizType
+  body: QuizBody
+  imageS3Url: string | null
+  explanation: string
+}
+
+export interface QuizBookQuizzes {
   quizzes: Quiz[]
+}
+
+export interface QuizBookDetail {
+  id: number
+  title: string
+  description: string
+  difficulty: DifficultyLevel
+  tags: string[]
+  coverImageUrl: string
+  author: {
+    id: number
+    name: string
+  }
+  createdAt: string
+  updatedAt: string
 }
