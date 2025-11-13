@@ -1,11 +1,14 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useQuizBookStore } from '@/features/quiz/store.ts'
+import { useQuizBookStore } from '@/features/quizbook/store.ts'
 import StatsCard from './components/StatsCard'
-import QuizCard from './components/QuizCard'
+import QuizBookCard from './components/QuizBookCard.tsx'
 import SearchBar from './components/SearchBar'
 import SortDropdown from './components/SortDropdown'
-import { Plus, BookOpen, HelpCircle, Users, Loader2, AlertCircle, BookMarked } from 'lucide-react'
+import { Plus, Loader2, AlertCircle, BookMarked } from 'lucide-react'
+import { GiSpellBook  } from "react-icons/gi";
+import { MdQuiz } from "react-icons/md";
+import { BsFillPeopleFill } from "react-icons/bs";
 
 export default function QuizListPage() {
   const navigate = useNavigate()
@@ -41,6 +44,7 @@ export default function QuizListPage() {
         await deleteQuizBook(id)
         // deleteQuizBook 액션 내부에서 loadQuizBooks()를 호출하므로
         // summary도 자동으로 업데이트됨
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (error) {
         alert('삭제에 실패했습니다.')
       }
@@ -59,7 +63,7 @@ export default function QuizListPage() {
             </div>
             <button
               onClick={handleCreateNew}
-              className="px-6 py-3 bg-quiz-light-purple text-white rounded-lg hover:bg-quiz-light-purple-hover transition-colors flex items-center gap-2"
+              className="px-6 py-3 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-xl hover:from-purple-600 hover:to-blue-600 transition-all duration-200 flex items-center gap-2 font-medium shadow-lg shadow-purple-200"
             >
               <Plus size={20} />
               <span>새 퀴즈북 만들기</span>
@@ -95,24 +99,24 @@ export default function QuizListPage() {
         
         {/* 통계 카드 */}
         {stats && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             <StatsCard
-              icon={<BookOpen size={24} />}
+              icon={<GiSpellBook size={22} />}
               label="총 퀴즈북"
               value={stats.totalQuizBookCount}
-              color="#8B5CF6"
+              gradient="bg-gradient-to-br from-purple-400 to-purple-500"
             />
             <StatsCard
-              icon={<HelpCircle size={24} />}
+              icon={<MdQuiz size={22} />}
               label="총 문제 수"
               value={stats.totalQuizCount}
-              color="#3B82F6"
+              gradient="bg-gradient-to-br from-blue-400 to-blue-500"
             />
             <StatsCard
-              icon={<Users size={24} />}
+              icon={<BsFillPeopleFill size={22} />}
               label="총 참여자"
               value={stats.totalParticipantCount}
-              color="#10B981"
+              gradient="bg-gradient-to-br from-emerald-400 to-emerald-500"
             />
           </div>
         )}
@@ -152,17 +156,17 @@ export default function QuizListPage() {
                 {!(filter.searchQuery || filter.difficulty !== 'all') && (
                   <button
                     onClick={handleCreateNew}
-                    className="px-6 py-3 bg-quiz-purple text-white rounded-lg hover:bg-purple-700 transition-colors flex items-center gap-2 mx-auto"
+                    className="px-6 py-3 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-xl hover:from-purple-600 hover:to-blue-600 transition-all duration-200 flex items-center gap-2 mx-auto font-medium shadow-lg shadow-purple-200"
                   >
                     <Plus size={20} />
-                    <span>새 퀴즈북 만들기</span>
+                <span>새 퀴즈북 만들기</span>
                   </button>
                 )}
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {quizBooks.map((quizBook) => (
-                  <QuizCard
+                  <QuizBookCard
                     key={quizBook.id}
                     quizBook={quizBook}
                     onDelete={handleDelete}

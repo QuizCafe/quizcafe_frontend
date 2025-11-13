@@ -1,6 +1,6 @@
 import { create } from 'zustand'
-import type { QuizBook, Summary, QuizBookFilter, DifficultyLevel, SortOption, SearchType } from './types'
-import { getQuizBooks, deleteQuizBook } from './api'
+import type { QuizBook, Summary, QuizBookFilter, Difficulty, SortOption, SearchType } from '../quizbook/types.ts'
+import { getQuizBooksWithFilter, deleteQuizBook } from '../quizbook/api.ts'
 
 interface QuizBookState {
   // State
@@ -18,7 +18,7 @@ interface QuizBookState {
   deleteQuizBook: (id: number) => Promise<void>
 }
 
-// 프론트엔드 정렬 함수
+// 퀴즈북 정렬 함수
 function sortQuizBooks(quizBooks: QuizBook[], sortOption: SortOption): QuizBook[] {
   const sorted = [...quizBooks]
 
@@ -41,10 +41,10 @@ function sortQuizBooks(quizBooks: QuizBook[], sortOption: SortOption): QuizBook[
 
     case 'difficulty_asc':
       // 난이도 낮은 순 (쉬움 → 보통 → 어려움)
-      { const difficultyOrderAsc: Record<DifficultyLevel, number> = {
-        '쉬움': 1,
-        '보통': 2,
-        '어려움': 3
+      { const difficultyOrderAsc: Record<Difficulty, number> = {
+        'EASY': 1,
+        'MEDIUM': 2,
+        'HARD': 3
       }
       return sorted.sort((a, b) =>
         difficultyOrderAsc[a.difficulty] - difficultyOrderAsc[b.difficulty]
@@ -52,10 +52,10 @@ function sortQuizBooks(quizBooks: QuizBook[], sortOption: SortOption): QuizBook[
 
     case 'difficulty_desc':
       // 난이도 높은 순 (어려움 → 보통 → 쉬움)
-      { const difficultyOrderDesc: Record<DifficultyLevel, number> = {
-        '쉬움': 3,
-        '보통': 2,
-        '어려움': 1
+      { const difficultyOrderDesc: Record<Difficulty, number> = {
+        'EASY': 3,
+        'MEDIUM': 2,
+        'HARD': 1
       }
       return sorted.sort((a, b) =>
         difficultyOrderDesc[a.difficulty] - difficultyOrderDesc[b.difficulty]
@@ -84,12 +84,11 @@ export const useQuizBookStore = create<QuizBookState>((set, get) => ({
     set({ isLoading: true, error: null })
     try {
       const { filter } = get()
-      const { quizBooks, summary } = await getQuizBooks(
+      const { quizBooks, summary } = await getQuizBooksWithFilter(
         filter.searchType,
         filter.searchQuery || undefined,
         filter.difficulty !== 'all' ? filter.difficulty : undefined
       )
-      // 프론트엔드에서 정렬 적용
       const sortedQuizBooks = sortQuizBooks(quizBooks, filter.sort)
       set({ quizBooks: sortedQuizBooks, stats: summary, isLoading: false })
     } catch (error) {

@@ -1,4 +1,4 @@
-import type { SortOption } from '@/features/quiz/types.ts'
+import type { SortOption } from '@/features/quizbook/types.ts'
 import { SlidersHorizontal } from 'lucide-react'
 
 interface SortDropdownProps {

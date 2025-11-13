@@ -1,6 +1,6 @@
 import React from 'react'
 import { Search, ChevronDown } from 'lucide-react'
-import type { SearchType } from '@/features/quiz/types'
+import type { SearchType } from '@/features/quizbook/types'
 
 interface SearchBarProps {
   searchType: SearchType

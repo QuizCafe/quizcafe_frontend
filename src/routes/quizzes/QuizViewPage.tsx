@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Pencil } from 'lucide-react'
-import { getQuizBookById, getQuizBookDetail } from '@/features/quiz/api'
-import type { QuizBookQuizzes, QuizBookDetail } from '@/features/quiz/types'
+import { getQuizBookById } from '@/features/quiz/api'
+import { getQuizBookDetail } from '@/features/quizbook/api'
+import type { QuizBookQuizzes} from '@/features/quiz/types'
+import type { QuizBookDetail } from '@/features/quizbook/types'
 import { FcIdea } from "react-icons/fc";
 
 export default function QuizViewPage() {
@@ -127,9 +129,9 @@ export default function QuizViewPage() {
                 {quizBookInfo?.title || '퀴즈북'}
               </h1>
               {quizBookInfo?.difficulty && (
-                <span className={`px-3 py-1 text-sm font-medium rounded-full ${quizBookInfo.difficulty === '쉬움'
+                <span className={`px-3 py-1 text-sm font-medium rounded-full ${quizBookInfo.difficulty === 'EASY'
                     ? 'bg-green-100 text-green-800'
-                    : quizBookInfo.difficulty === '보통'
+                    : quizBookInfo.difficulty === 'MEDIUM'
                       ? 'bg-yellow-100 text-yellow-800'
                       : 'bg-red-100 text-red-800'
                   }`}>

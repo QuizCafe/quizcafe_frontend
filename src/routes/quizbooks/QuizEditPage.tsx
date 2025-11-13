@@ -16,7 +16,7 @@ import {
   TagIcon,
   Edit3,
 } from "lucide-react";
-import type { QuizbookDetail } from "@/features/quizbook/types";
+import type { QuizBookDetail } from "@/features/quizbook/types";
 import { getQuizbook } from "@/features/quizbook/api";
 
 import type { QuizType, QuizItemDTO, QuizCreateRequest } from "@/features/quiz/edit/types";
@@ -71,7 +71,7 @@ export default function QuizEditPage() {
   const [items, setItems] = useState<QuizItemDTO[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const [book, setBook] = useState<QuizbookDetail | null>(null);
+  const [book, setBook] = useState<QuizBookDetail | null>(null);
   const [loadingBook, setLoadingBook] = useState(false);
   const [loadingList, setLoadingList] = useState(false);
   const [_imageUploading, setImageUploading] = useState(false);
