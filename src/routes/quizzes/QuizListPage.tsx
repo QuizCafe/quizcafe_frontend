@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuizBookStore } from '@/features/quizbook/store.ts'
+import { publishQuizBook, unpublishQuizBook } from '@/features/quizbook/api'
 import StatsCard from './components/StatsCard'
 import QuizBookCard from './components/QuizBookCard.tsx'
 import SearchBar from './components/SearchBar'
@@ -48,6 +49,25 @@ export default function QuizListPage() {
       } catch (error) {
         alert('삭제에 실패했습니다.')
       }
+    }
+  }
+
+  // 퀴즈북 배포/배포 취소
+  const handlePublish = async (id: number, isPublished: boolean) => {
+    try {
+      if (isPublished) {
+        // 배포하기
+        await publishQuizBook(id)
+        alert('퀴즈북이 배포되었습니다.')
+      } else {
+        // 배포 취소하기
+        await unpublishQuizBook(id)
+        alert('퀴즈북 배포가 취소되었습니다.')
+      }
+      // 목록 새로고침
+      await loadQuizBooks()
+    } catch (error) {
+      alert('배포 상태 변경에 실패했습니다.')
     }
   }
   
@@ -170,6 +190,7 @@ export default function QuizListPage() {
                     key={quizBook.id}
                     quizBook={quizBook}
                     onDelete={handleDelete}
+                    onPublish={handlePublish}
                   />
                 ))}
               </div>

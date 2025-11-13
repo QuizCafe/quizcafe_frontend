@@ -68,3 +68,20 @@ export async function getQuizBookDetail(id: number): Promise<QuizBookDetail> {
 export async function deleteQuizBook(id: number): Promise<void> {
   await api(`/web/quiz-books/${id}`, { method: 'DELETE' })
 }
+
+/**
+ * 퀴즈북 배포하기
+ */
+
+export async function publishQuizBook(id: number): Promise<QuizbookId> {
+  const response = await api<{ success: boolean; message: string; data: QuizbookId }>(`/web/quiz-books/${id}/publish`, { method: 'POST' })
+  return response.data
+}
+
+/**
+ * 퀴즈북 배포 취소하기
+ */
+export async function unpublishQuizBook(id: number): Promise<QuizbookId> {
+  const response = await api<{success: boolean; message: string; data: QuizbookId}>(`/web/quiz-books/${id}/unpublish`, { method: 'POST' })
+  return response.data
+}
