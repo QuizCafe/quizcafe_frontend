@@ -1,5 +1,5 @@
 // src/routes/quizzes/QuizPreviewPage.tsx
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, PenLine, Save } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import QuizPreviewCard, { type QuizFormData } from "@/components/quiz/QuizPreviewCard";

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { Square, CirclePlus, Book } from "lucide-react";
+import { CirclePlus, Book } from "lucide-react";
 
 export default function Sidebar() {
   return (

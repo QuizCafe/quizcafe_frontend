@@ -26,7 +26,7 @@ export default function CreateQuizbookPage() {
     const [tags, setTags] = useState<string[]>([]);
 
     // 이미지 관련 상태
-    const [imageFile, setImageFile] = useState<File | null>(null);
+    const [_imageFile, setImageFile] = useState<File | null>(null);
     const [imageUrl, setImageUrl] = useState<string | null>(null);
     const [imageS3Key, setImageS3Key] = useState<string | null>(null);
     const [uploading, setUploading] = useState(false);

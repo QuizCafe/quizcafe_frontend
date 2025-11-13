@@ -19,7 +19,7 @@ import {
 import type { QuizbookDetail } from "@/features/quizbook/types";
 import { getQuizbook } from "@/features/quizbook/api";
 
-import type { QuizType, QuizItemDTO, QuizBody, QuizCreateRequest } from "@/features/quiz/edit/types";
+import type { QuizType, QuizItemDTO, QuizCreateRequest } from "@/features/quiz/edit/types";
 import {
   getQuizzes,
   getQuiz,
@@ -74,7 +74,7 @@ export default function QuizEditPage() {
   const [book, setBook] = useState<QuizbookDetail | null>(null);
   const [loadingBook, setLoadingBook] = useState(false);
   const [loadingList, setLoadingList] = useState(false);
-  const [imageUploading, setImageUploading] = useState(false);
+  const [_imageUploading, setImageUploading] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -679,7 +679,6 @@ function TypeChip({
   active,
   onClick,
   children,
-  full,
 }: {
   active?: boolean;
   onClick?: () => void;

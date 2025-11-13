@@ -20,7 +20,7 @@ export function useGoogleAuth() {
       const idToken = res.credential;
 
       // 서버에 구글 토큰 전달 -> 우리 서버 토큰 받기
-      const loginResp = await postGoogleLogin({ idToken }); 
+      const loginResp = await postGoogleLogin({ idToken });
       // loginResp 형태 예측:
       // { success: true, data: { accessToken, refreshToken } }
 
@@ -33,8 +33,8 @@ export function useGoogleAuth() {
       const accessToken = loginResp.data?.accessToken;
       const refreshToken = loginResp.data?.refreshToken;
       if (accessToken && refreshToken) {
-        tokenStorage.setTokens (
-            accessToken, refreshToken
+        tokenStorage.setTokens(
+          accessToken, refreshToken
         )
       }
 
@@ -44,7 +44,7 @@ export function useGoogleAuth() {
       // { success: true, data: { user: { id, name, email, picture? } } }
 
       const meUser = meResp.data;
-      setUser(meUser);
+      setUser(meUser ?? null);
 
       console.log("handleCredentialResponse -> setUser:", meUser);
     } catch (err) {

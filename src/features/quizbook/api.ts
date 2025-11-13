@@ -1,5 +1,5 @@
 import { api } from '@/lib/api';
-import type { CreateQuizbookReq, Quizbook, QuizbookDetail, QuizbookId } from './types';
+import type { CreateQuizbookReq, QuizbookDetail, QuizbookId } from './types';
 import type { ApiResponse } from '@/types/api';
 
 export async function postCreateQuizbook(body: CreateQuizbookReq) {

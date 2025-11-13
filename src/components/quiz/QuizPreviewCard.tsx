@@ -1,4 +1,3 @@
-import React from "react";
 import { Check, Lightbulb } from "lucide-react";
 
 export type QuizType = "MULTIPLE_CHOICE" | "OX" | "SHORT_ANSWER";
