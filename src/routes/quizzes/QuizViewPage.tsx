@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Pencil } from 'lucide-react'
 import { getQuizBookById } from '@/features/quiz/api'
 import { getQuizBookDetail } from '@/features/quizbook/api'
-import type { QuizBookQuizzes} from '@/features/quiz/types'
+import type { QuizBookQuizzes } from '@/features/quiz/types'
 import type { QuizBookDetail } from '@/features/quizbook/types'
 import { FcIdea } from "react-icons/fc";
 
@@ -130,10 +130,10 @@ export default function QuizViewPage() {
               </h1>
               {quizBookInfo?.difficulty && (
                 <span className={`px-3 py-1 text-sm font-medium rounded-full ${quizBookInfo.difficulty === '쉬움'
-                    ? 'bg-green-100 text-green-800'
-                    : quizBookInfo.difficulty === '보통'
-                      ? 'bg-yellow-100 text-yellow-800'
-                      : 'bg-red-100 text-red-800'
+                  ? 'bg-green-100 text-green-800'
+                  : quizBookInfo.difficulty === '보통'
+                    ? 'bg-yellow-100 text-yellow-800'
+                    : 'bg-red-100 text-red-800'
                   }`}>
                   {quizBookInfo.difficulty}
                 </span>
@@ -202,8 +202,8 @@ export default function QuizViewPage() {
                     <div
                       key={index}
                       className={`px-4 py-3 rounded-lg border-2 transition-all ${isCorrect
-                          ? 'border-green-500 bg-green-50'
-                          : 'border-gray-300 bg-white'
+                        ? 'border-green-500 bg-green-50'
+                        : 'border-gray-300 bg-white'
                         }`}
                     >
                       <span className={`font-medium ${isCorrect ? 'text-green-700' : 'text-gray-700'}`}>
@@ -231,8 +231,8 @@ export default function QuizViewPage() {
                     <div
                       key={option.label}
                       className={`flex-1 max-w-xs px-8 py-12 rounded-lg border-2 transition-all ${isCorrect
-                          ? 'border-green-500 bg-green-50'
-                          : 'border-gray-300 bg-white'
+                        ? 'border-green-500 bg-green-50'
+                        : 'border-gray-300 bg-white'
                         }`}
                     >
                       <div className="flex flex-col items-center gap-4">
@@ -311,8 +311,8 @@ export default function QuizViewPage() {
                   key={index}
                   onClick={() => handleQuizNumberClick(index)}
                   className={`w-10 h-10 rounded-full border-2 text-sm font-semibold transition-all ${index === currentIndex
-                      ? 'border-quiz-light-purple bg-quiz-light-purple text-white'
-                      : 'border-gray-300 bg-white text-gray-600 hover:border-quiz-light-purple/50 hover:bg-quiz-light-purple/5 active:bg-quiz-light-purple/10'
+                    ? 'border-quiz-light-purple bg-quiz-light-purple text-white'
+                    : 'border-gray-300 bg-white text-gray-600 hover:border-quiz-light-purple/50 hover:bg-quiz-light-purple/5 active:bg-quiz-light-purple/10'
                     }`}
                 >
                   {index + 1}

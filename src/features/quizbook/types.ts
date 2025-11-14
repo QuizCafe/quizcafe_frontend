@@ -31,7 +31,7 @@ export interface CreateQuizbookReq {
 }
 
 export interface QuizbookId {
-    id: number;
+  id: number;
 }
 
 export interface QuizBook {
@@ -54,11 +54,12 @@ export interface QuizBookDetail {
   tags: string[];
   coverImageUrl: string;
   author: {
-      id: number;
-      name: string;
+    id: number;
+    name: string;
   };
   createdAt: string;
   updatedAt: string;
+  isPublished: true
 }
 
 export interface QuizBookDetailsWithSummary {

@@ -32,7 +32,9 @@ export default function CreateQuizbookPage() {
     const difficultyBadgeClass = useMemo(() => {
         switch (difficulty) {
             case '쉬움':
+            case '쉬움':
                 return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+            case '어려움':
             case '어려움':
                 return 'bg-rose-50 text-rose-700 border border-rose-200';
             default:
@@ -298,7 +300,7 @@ export default function CreateQuizbookPage() {
                         </div>
 
                         <span
-                            className={`inline-flex w-min items-center gap-1 rounded-md px-2 py-1 text-xs ${difficultyBadgeClass}`}
+                            className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs ${difficultyBadgeClass}`}
                         >
                             <Star className="h-3.5 w-3.5" />
                             {difficulty}
