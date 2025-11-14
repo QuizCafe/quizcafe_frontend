@@ -10,18 +10,12 @@ function formatKoreanDate(d = new Date()) {
     return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
 }
 
-const DIFF_LABEL: Record<Difficulty, string> = {
-    EASY: '쉬움',
-    MEDIUM: '보통',
-    HARD: '어려움',
-};
-
 export default function CreateQuizbookPage() {
     const nav = useNavigate();
 
     const [title, setTitle] = useState('');
     const [desc, setDesc] = useState('');
-    const [difficulty, setDifficulty] = useState<Difficulty>('MEDIUM');
+    const [difficulty, setDifficulty] = useState<Difficulty>('보통');
     const [tagInput, setTagInput] = useState('');
     const [tags, setTags] = useState<string[]>([]);
 
@@ -37,9 +31,9 @@ export default function CreateQuizbookPage() {
 
     const difficultyBadgeClass = useMemo(() => {
         switch (difficulty) {
-            case 'EASY':
+            case '쉬움':
                 return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
-            case 'HARD':
+            case '어려움':
                 return 'bg-rose-50 text-rose-700 border border-rose-200';
             default:
                 return 'bg-amber-50 text-amber-700 border border-amber-200';
@@ -206,14 +200,14 @@ export default function CreateQuizbookPage() {
                     <div className="mt-6">
                         <label className="text-sm font-medium">난이도</label>
                         <div className="mt-2 grid grid-cols-3 gap-3">
-                            {(['EASY', 'MEDIUM', 'HARD'] as Difficulty[]).map((d) => {
+                            {(['쉬움', '보통', '어려움'] as Difficulty[]).map((d) => {
                                 const active = difficulty === d;
                                 const base =
                                     'flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm transition';
                                 const on =
-                                    d === 'EASY'
+                                    d === '쉬움'
                                         ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                                        : d === 'HARD'
+                                        : d === '어려움'
                                             ? 'border-rose-300 bg-rose-50 text-rose-800'
                                             : 'border-amber-300 bg-amber-50 text-amber-800';
                                 const off = 'border-gray-200 text-gray-600 hover:bg-gray-50';
@@ -226,7 +220,7 @@ export default function CreateQuizbookPage() {
                                         aria-pressed={active}
                                     >
                                         <Star className="h-4 w-4" />
-                                        {DIFF_LABEL[d]}
+                                        {d}
                                     </button>
                                 );
                             })}
@@ -307,7 +301,7 @@ export default function CreateQuizbookPage() {
                             className={`inline-flex w-min items-center gap-1 rounded-md px-2 py-1 text-xs ${difficultyBadgeClass}`}
                         >
                             <Star className="h-3.5 w-3.5" />
-                            {DIFF_LABEL[difficulty]}
+                            {difficulty}
                         </span>
 
                         <dl className="mt-2 grid grid-cols-2 gap-y-2 text-sm">
