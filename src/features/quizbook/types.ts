@@ -1,4 +1,4 @@
-export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
+export type Difficulty = '쉬움' | '보통' | '어려움';
 
 export type SortOption =
   | 'latest'           // 최신순 (기본)
