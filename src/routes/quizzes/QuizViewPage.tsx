@@ -129,9 +129,9 @@ export default function QuizViewPage() {
                 {quizBookInfo?.title || '퀴즈북'}
               </h1>
               {quizBookInfo?.difficulty && (
-                <span className={`px-3 py-1 text-sm font-medium rounded-full ${quizBookInfo.difficulty === 'EASY'
+                <span className={`px-3 py-1 text-sm font-medium rounded-full ${quizBookInfo.difficulty === '쉬움'
                     ? 'bg-green-100 text-green-800'
-                    : quizBookInfo.difficulty === 'MEDIUM'
+                    : quizBookInfo.difficulty === '보통'
                       ? 'bg-yellow-100 text-yellow-800'
                       : 'bg-red-100 text-red-800'
                   }`}>
