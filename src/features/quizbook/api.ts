@@ -57,31 +57,46 @@ export async function getQuizBooksWithFilter(
  * 퀴즈북 기본 정보 조회
  * @param id 퀴즈북 ID
  */
-export async function getQuizBookDetail(id: number): Promise<QuizBookDetail> {
-  const response = await api<{ success: boolean; message: string; data: QuizBookDetail }>(`/web/quiz-books/${id}`)
+export async function getQuizBookDetail(id: number) {
+  const response = await api<ApiResponse<QuizBookDetail>>(`/web/quiz-books/${id}`,{
+    method: 'GET',
+  })
+
+  if (!response.data) {
+    throw new Error('데이터를 반환 받지 못하였습니다.')
+  }
   return response.data
 }
 
 /**
  * 퀴즈북 삭제
  */
-export async function deleteQuizBook(id: number): Promise<void> {
-  await api(`/web/quiz-books/${id}`, { method: 'DELETE' })
+export async function deleteQuizBook(id: number) {
+  const response = await api(`/web/quiz-books/${id}`, {
+    method: 'DELETE'
+  })
+  if(!response.data) {
+    throw new Error('데이터를 삭제 하지 못하였습니다.')
+  }
 }
 
 /**
  * 퀴즈북 배포하기
  */
 
-export async function publishQuizBook(id: number): Promise<QuizbookId> {
-  const response = await api<{ success: boolean; message: string; data: QuizbookId }>(`/web/quiz-books/${id}/publish`, { method: 'POST' })
+export async function publishQuizBook(id: number) {
+  const response = await api<ApiResponse<QuizbookId>>(`/web/quiz-books/${id}/publish`, {
+    method: 'POST'
+  })
   return response.data
 }
 
 /**
  * 퀴즈북 배포 취소하기
  */
-export async function unpublishQuizBook(id: number): Promise<QuizbookId> {
-  const response = await api<{success: boolean; message: string; data: QuizbookId}>(`/web/quiz-books/${id}/unpublish`, { method: 'POST' })
+export async function unpublishQuizBook(id: number) {
+const response = await api<ApiResponse<QuizbookId>>(`/web/quiz-books/${id}/unpublish`, {
+  method: 'POST'
+  })
   return response.data
 }

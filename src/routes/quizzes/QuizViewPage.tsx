@@ -27,7 +27,7 @@ export default function QuizViewPage() {
           getQuizBookById(Number(id)),
           getQuizBookDetail(Number(id))
         ])
-        setQuizBook(quizData)
+        setQuizBook(quizData ?? null)
         setQuizBookInfo(infoData)
       } catch (error) {
         console.error('퀴즈북 로드 실패:', error)

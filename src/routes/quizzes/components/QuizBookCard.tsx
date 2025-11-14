@@ -15,8 +15,8 @@ interface QuizBookCardProps {
 export default function QuizBookCard({ quizBook, onDelete, onPublish }: QuizBookCardProps) {
   const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 })
   const menuRef = useRef<HTMLDivElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
 
   // 난이도별 색상
   const getDifficultyColor = (difficulty: string) => {
@@ -65,11 +65,6 @@ export default function QuizBookCard({ quizBook, onDelete, onPublish }: QuizBook
 
   const handleMenuToggle = (e: React.MouseEvent) => {
     e.stopPropagation()
-    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
-    setMenuPosition({
-      x: rect.left,
-      y: rect.bottom + 5
-    })
     setIsMenuOpen(!isMenuOpen)
   }
 
@@ -92,8 +87,9 @@ export default function QuizBookCard({ quizBook, onDelete, onPublish }: QuizBook
 
   return (
     <div
+      ref={cardRef}
       onClick={handleCardClick}
-      className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 cursor-pointer">
+      className="group relative bg-white rounded-2xl overflow-visible shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 cursor-pointer">
       {/* 커버 이미지 */}
       <div className="relative h-48 overflow-hidden bg-gradient-to-br from-purple-100 via-blue-50 to-pink-100">
         {quizBook.coverImageUrl ? (
@@ -184,26 +180,21 @@ export default function QuizBookCard({ quizBook, onDelete, onPublish }: QuizBook
           </div>
 
           {/* 3점 메뉴 버튼 */}
-          <button
-            onClick={handleMenuToggle}
-            className="p-1.5 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors"
-            title="메뉴"
-          >
-            <MoreVertical size={18} />
-          </button>
-        </div>
-      </div>
+          <div className="relative">
+            <button
+              onClick={handleMenuToggle}
+              className="p-1.5 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors"
+              title="메뉴"
+            >
+              <MoreVertical size={18} />
+            </button>
 
-      {/* 컨텍스트 메뉴 */}
-      {isMenuOpen && (
-        <div
-          ref={menuRef}
-          className="fixed z-50 w-48 bg-white rounded-xl shadow-2xl border border-gray-200 py-2"
-          style={{
-            left: `${menuPosition.x}px`,
-            top: `${menuPosition.y}px`
-          }}
-        >
+            {/* 컨텍스트 메뉴 */}
+            {isMenuOpen && (
+              <div
+                ref={menuRef}
+                className="absolute z-50 w-48 bg-white rounded-xl shadow-2xl border border-gray-200 py-2 top-full right-0 mt-1"
+              >
           <button
             onClick={handleEditClick}
             className="w-full px-4 py-2.5 text-left text-gray-700 hover:bg-purple-50 transition-colors flex items-center gap-3"
@@ -232,8 +223,11 @@ export default function QuizBookCard({ quizBook, onDelete, onPublish }: QuizBook
               )}
             </button>
           )}
+              </div>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   )
 }
