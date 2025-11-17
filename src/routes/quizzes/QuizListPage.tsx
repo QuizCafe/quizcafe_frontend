@@ -31,7 +31,7 @@ export default function QuizListPage() {
   // 컴포넌트 마운트 시 데이터 로드
   useEffect(() => {
     loadQuizBooks()
-  }, [loadQuizBooks])
+  }, [])
   
   // 새 퀴즈북 만들기
   const handleCreateNew = () => {

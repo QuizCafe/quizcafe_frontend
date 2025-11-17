@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { QuizBook, Summary, QuizBookFilter, Difficulty, SortOption, SearchType } from '../quizbook/types.ts'
+import type { QuizBook, Summary, QuizBookFilter, DifficultyUI, SortOption, SearchType } from '../quizbook/types.ts'
 import { getQuizBooksWithFilter, deleteQuizBook } from '../quizbook/api.ts'
 
 interface QuizBookState {
@@ -41,7 +41,7 @@ function sortQuizBooks(quizBooks: QuizBook[], sortOption: SortOption): QuizBook[
 
     case 'difficulty_asc':
       // 난이도 낮은 순 (쉬움 → 보통 → 어려움)
-      { const difficultyOrderAsc: Record<Difficulty, number> = {
+      { const difficultyOrderAsc: Record<DifficultyUI, number> = {
         '쉬움': 1,
         '보통': 2,
         '어려움': 3
@@ -52,7 +52,7 @@ function sortQuizBooks(quizBooks: QuizBook[], sortOption: SortOption): QuizBook[
 
     case 'difficulty_desc':
       // 난이도 높은 순 (어려움 → 보통 → 쉬움)
-      { const difficultyOrderDesc: Record<Difficulty, number> = {
+      { const difficultyOrderDesc: Record<DifficultyUI, number> = {
         '쉬움': 3,
         '보통': 2,
         '어려움': 1

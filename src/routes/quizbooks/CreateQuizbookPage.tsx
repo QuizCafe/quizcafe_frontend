@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { Star, Plus, X, Upload, Image as ImageIcon } from 'lucide-react';
 import { postCreateQuizbook } from '@/features/quizbook/api';
 import { uploadImage } from '@/features/images/api';
-import type { Difficulty } from '@/features/quizbook/types';
+import type { DifficultyUI } from '@/features/quizbook/types';
+import { toApiDifficulty } from '@/features/quizbook/types';
 
 function formatKoreanDate(d = new Date()) {
     return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
@@ -15,7 +16,7 @@ export default function CreateQuizbookPage() {
 
     const [title, setTitle] = useState('');
     const [desc, setDesc] = useState('');
-    const [difficulty, setDifficulty] = useState<Difficulty>('보통');
+    const [difficulty, setDifficulty] = useState<DifficultyUI>('보통');
     const [tagInput, setTagInput] = useState('');
     const [tags, setTags] = useState<string[]>([]);
 
@@ -32,9 +33,7 @@ export default function CreateQuizbookPage() {
     const difficultyBadgeClass = useMemo(() => {
         switch (difficulty) {
             case '쉬움':
-            case '쉬움':
                 return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
-            case '어려움':
             case '어려움':
                 return 'bg-rose-50 text-rose-700 border border-rose-200';
             default:
@@ -101,7 +100,7 @@ export default function CreateQuizbookPage() {
                 title: title,
                 description: desc || undefined,
                 tags,
-                difficulty,
+                difficulty: toApiDifficulty(difficulty),
                 coverImageS3Key: imageS3Key ?? undefined,
             });
             if (err || !data) throw new Error(message || '생성 실패');
@@ -202,7 +201,7 @@ export default function CreateQuizbookPage() {
                     <div className="mt-6">
                         <label className="text-sm font-medium">난이도</label>
                         <div className="mt-2 grid grid-cols-3 gap-3">
-                            {(['쉬움', '보통', '어려움'] as Difficulty[]).map((d) => {
+                            {(['쉬움', '보통', '어려움'] as DifficultyUI[]).map((d) => {
                                 const active = difficulty === d;
                                 const base =
                                     'flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm transition';

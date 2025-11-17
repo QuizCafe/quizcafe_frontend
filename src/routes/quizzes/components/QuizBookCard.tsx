@@ -18,22 +18,13 @@ export default function QuizBookCard({ quizBook, onDelete, onPublish }: QuizBook
   const menuRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
 
-  // 난이도별 색상
+  // 난이도별 색상 (한글 difficulty 사용)
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
-      case 'EASY': return 'bg-emerald-500/90 text-white'
-      case 'MEDIUM': return 'bg-amber-500/90 text-white'
-      case 'HARD': return 'bg-rose-500/90 text-white'
+      case '쉬움': return 'bg-emerald-500/90 text-white'
+      case '보통': return 'bg-amber-500/90 text-white'
+      case '어려움': return 'bg-rose-500/90 text-white'
       default: return 'bg-gray-500/90 text-white'
-    }
-  }
-
-  const getDifficultyLabel = (difficulty: string) => {
-    switch (difficulty) {
-      case 'EASY': return '쉬움'
-      case 'MEDIUM': return '보통'
-      case 'HARD': return '어려움'
-      default: return difficulty
     }
   }
 
@@ -110,7 +101,7 @@ export default function QuizBookCard({ quizBook, onDelete, onPublish }: QuizBook
         {/* 배지들 */}
         <div className="absolute top-3 left-3 flex gap-2">
           <span className={`px-3 py-1.5 text-xs font-bold rounded-full backdrop-blur-sm ${getDifficultyColor(quizBook.difficulty)}`}>
-            {getDifficultyLabel(quizBook.difficulty)}
+            {quizBook.difficulty}
           </span>
           {quizBook.isPublished && (
             <span className="px-3 py-1.5 text-xs font-bold rounded-full backdrop-blur-sm bg-green-500/90 text-white">
