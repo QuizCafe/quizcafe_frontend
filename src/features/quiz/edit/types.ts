@@ -40,3 +40,10 @@ export type QuizCreateRequest =
     | { type: "SHORT_ANSWER"; question: string; answer: string; imageS3Key?: string | null; explanation?: string | null };
 
 export type QuizUpdateRequest = QuizCreateRequest;
+
+export interface GenerateAiQuizzesRequest {
+    prompt: string
+    url?: string
+    questionCount: number
+}
+

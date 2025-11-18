@@ -56,13 +56,19 @@ async function reissueAccessToken(): Promise<boolean> {
   }
 }
 
-export async function api<T = any>(path: string, options: RequestInit = {}): Promise<T> {
+interface ApiOptions extends RequestInit {
+  timeout?: number; // 타임아웃 시간 (ms)
+}
+
+export async function api<T = any>(path: string, options: ApiOptions = {}): Promise<T> {
+  const { timeout, ...fetchOptions } = options;
+
   const doFetch = async () => {
     const access = tokenStorage.getAccessToken();
-    const isFormData = options.body instanceof FormData;
+    const isFormData = fetchOptions.body instanceof FormData;
 
     // 기존 헤더 복원 + 필요한 헤더만 추가
-    const headers = new Headers(options.headers || {});
+    const headers = new Headers(fetchOptions.headers || {});
     // FormData가 아니면 JSON 기본 헤더를 추가
     if (!isFormData && !headers.has("Content-Type")) {
       headers.set("Content-Type", "application/json");
@@ -71,12 +77,22 @@ export async function api<T = any>(path: string, options: RequestInit = {}): Pro
       headers.set("Authorization", `Bearer ${access}`);
     }
 
-    return fetch(`${BASE_URL}${path}`, {
-      ...options,
-      headers,
-      // 쿠키 세션에 의존한다면 주석 해제
-      // credentials: options.credentials ?? "include",
-    });
+    const controller = new AbortController();
+    const timeoutId = timeout
+      ? setTimeout(() => controller.abort(), timeout)
+      : undefined;
+
+    try {
+      return await fetch(`${BASE_URL}${path}`, {
+        ...fetchOptions,
+        headers,
+        signal: controller.signal,
+        // 쿠키 세션에 의존한다면 주석 해제
+        // credentials: fetchOptions.credentials ?? "include",
+      });
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+    }
   };
 
   // 1차 요청

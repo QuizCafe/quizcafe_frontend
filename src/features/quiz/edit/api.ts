@@ -5,6 +5,7 @@ import type {
     QuizCreateRequest,
     QuizUpdateRequest,
     QuizItemDTO,
+    GenerateAiQuizzesRequest,
 } from "./types";
 
 export async function getQuizzes(id: number) {
@@ -38,3 +39,19 @@ export async function deleteQuiz(quizbookId: number, quizId: number) {
         method: 'DELETE',
     })
 }
+
+export async function generateAiQuizzes(payload: GenerateAiQuizzesRequest): Promise<QuizListData> {
+    const res = await api<ApiResponse<QuizListData>>('/web/quiz-books/ai', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        timeout: 300000, // 5분 (300초)
+    })
+
+    // 여기서 undefined 방어
+    if (!res.data) {
+        return { quizzes: [] }
+    }
+
+    return res.data
+}
+

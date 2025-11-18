@@ -5,8 +5,6 @@ import { motion } from "framer-motion";
 import {
   Plus,
   Image as ImageIcon,
-  Eye,
-  Wand2,
   HelpCircle,
   X,
   Trash2,
@@ -36,6 +34,7 @@ import {
   deleteQuiz,
 } from "@/features/quiz/edit/api";
 import { uploadImage } from "@/features/images/api";
+import { AiQuizGeneratorButton } from "@/components/quiz/AiQuizGeneratorButton";
 
 interface ChoiceItem {
   id: string;
@@ -364,6 +363,18 @@ export default function QuizEditPage() {
 
   const handlePreviewClick = () => nav(`/quizzes/${bookId}/preview`);
 
+  const handleAddQuizzesFromAI = async (quizzes: QuizItemDTO[]) => {
+    // AI로 생성된 각 퀴즈를 DTO에서 폼으로 변환 후 payload로 변환
+    await Promise.all(
+      quizzes.map((quiz) => {
+        const quizForm = dtoToForm(quiz);
+        const payload = buildPayloadFromForm(quizForm);
+        return createQuiz(bookId, payload);
+      }),
+    )
+    await loadList()
+  }
+
   // ------- 초기 로딩 -------
   useEffect(() => {
     if (!bookId) return;
@@ -413,12 +424,7 @@ export default function QuizEditPage() {
             </div>
           </div>
 
-          <button
-            onClick={() => alert("AI로 퀴즈를 생성합니다 (미구현)")}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#A942DD]/30 bg-[#A942DD]/10 px-3 py-2 text-[#A942DD] hover:bg-[#A942DD]/20"
-          >
-            <Wand2 className="h-4 w-4" /> AI 퀴즈 생성
-          </button>
+          <AiQuizGeneratorButton onAddQuizzes={handleAddQuizzesFromAI} />
         </div>
 
         {/* 본문 */}
@@ -726,7 +732,7 @@ export default function QuizEditPage() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#A942DD]/30 bg-[#A942DD]/10 px-4 py-2 text-[#A942DD] hover:bg-[#A942DD]/20 disabled:opacity-60"
                   onClick={handlePreviewClick}
                 >
-                  <Eye className="h-4 w-4" /> 미리보기
+                  미리보기
                 </button>
 
                 <button
@@ -740,7 +746,6 @@ export default function QuizEditPage() {
                       : ""
                     }`}
                 >
-                  <CheckCircle2 className="h-4 w-4" />
                   {publishButtonLabel}
                 </button>
 
