@@ -173,6 +173,15 @@ export default function QuizEditPage() {
   };
 
   const onUploadImage = async (file: File) => {
+    if (!['image/jpeg', 'image/jpg', 'image/png'].includes(file.type)) {
+      alert('JPEG, PNG 형식의 이미지만 업로드할 수 있습니다.');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      alert('최대 10MB 이하의 이미지만 업로드할 수 있습니다.');
+      return;
+    }
+
     try {
       setImageUploading(true);
       const { imageS3Key, imageUrl } = await uploadImage(file); // { imageS3Key, imageUrl }
