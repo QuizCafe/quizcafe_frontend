@@ -27,7 +27,10 @@ async function reissueAccessToken(): Promise<boolean> {
 
     const res = await fetch(`${BASE_URL}/reissue`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-QL-Client-Token": "aB3verg6aaMqLc7l"
+      },
       body: JSON.stringify({ accessToken, refreshToken }),
     });
 
@@ -75,6 +78,10 @@ export async function api<T = any>(path: string, options: ApiOptions = {}): Prom
     }
     if (access && !headers.has("Authorization")) {
       headers.set("Authorization", `Bearer ${access}`);
+    }
+    // X-QL-Client-Token 헤더 추가 (Google 로그인 제외)
+    if (!headers.has("X-QL-Client-Token") && !path.includes("/login")) {
+      headers.set("X-QL-Client-Token", "aB3verg6aaMqLc7l");
     }
 
     const controller = new AbortController();
