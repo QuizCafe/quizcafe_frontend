@@ -79,8 +79,8 @@ export async function api<T = any>(path: string, options: ApiOptions = {}): Prom
     if (access && !headers.has("Authorization")) {
       headers.set("Authorization", `Bearer ${access}`);
     }
-    // X-QL-Client-Token 헤더 추가 (Google 로그인 제외)
-    if (!headers.has("X-QL-Client-Token") && !path.includes("/login")) {
+    // X-QL-Client-Token 헤더 추가
+    if (!headers.has("X-QL-Client-Token")) {
       headers.set("X-QL-Client-Token", "aB3verg6aaMqLc7l");
     }
 
